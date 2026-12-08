@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ujian Online CBT</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <div id="loading-overlay" class="overlay hidden">
+    <div class="spinner"></div>
+    <p id="loading-text">Memuat...</p>
+  </div>
+
+  <div id="violation-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h3>Peringatan Pelanggaran!</h3>
+      <p id="violation-msg"></p>
+      <p>Peringatan ke-<b><span id="viol-cur">1</span></b> dari <b><span id="viol-max">3</span></b></p>
+      <button class="btn btn-primary" onclick="ExamEngine.resumeFullscreen()">Kembali ke Layar Penuh</button>
+    </div>
+  </div>
+
+  <div id="locked-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h3>Sesi Terkunci</h3>
+      <p>Batas pelanggaran tercapai. Hubungi pengawas/admin untuk membuka kunci.</p>
+      <button class="btn btn-secondary" onclick="location.reload()">Kembali ke Login</button>
+    </div>
+  </div>
+
+  <section id="view-login" class="center-box">
+    <div class="card login-card">
+      <img id="school-logo" src="https://via.placeholder.com/72?text=CBT" width="72" height="72" alt="Logo" />
+      <h2 id="school-name">MEMUAT SEKOLAH...</h2>
+      <div class="role-tabs">
+        <button class="tab-btn active" data-role="SISWA" onclick="AuthUI.switchRole('SISWA')">SISWA</button>
+        <button class="tab-btn" data-role="GURU" onclick="AuthUI.switchRole('GURU')">GURU</button>
+        <button class="tab-btn" data-role="ADMIN" onclick="AuthUI.switchRole('ADMIN')">ADMIN</button>
+      </div>
+      <form onsubmit="AuthUI.handleLogin(event)">
+        <div class="form-group"><label>Username</label><input id="login-user" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="login-pass" required /></div>
+        <div class="form-group" id="token-box"><label>Token Ujian (3 Huruf)</label><input id="login-token" maxlength="3" style="text-transform:uppercase" /></div>
+        <button type="submit" id="btn-login" class="btn btn-primary full">Mulai Ujian</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-exam" class="hidden">
+    <header class="exam-topbar">
+      <div><strong id="exam-mapel"></strong> <span id="exam-siswa"></span></div>
+      <div class="timer-box">Sisa Waktu: <span id="exam-timer">00:00:00</span></div>
+    </header>
+    <div class="exam-layout">
+      <main class="card">
+        <div><span class="badge" id="q-no"></span> <span class="badge" id="q-tipe"></span></div>
+        <div id="q-img-wrap" class="hidden"><img id="q-img" style="max-width:100%;max-height:280px;margin-top:8px" /></div>
+        <p id="q-teks" style="font-size:1.05rem"></p>
+        <div id="q-opsi"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:1rem">
+          <button class="btn btn-secondary" id="btn-prev" onclick="ExamEngine.prev()">Kembali</button>
+          <button class="btn btn-primary" id="btn-next" onclick="ExamEngine.next()">Lanjutkan</button>
+          <button class="btn btn-success hidden" id="btn-finish" onclick="ExamEngine.confirmSubmit()">Selesai Ujian</button>
+        </div>
+      </main>
+      <aside class="card">
+        <strong>Nomor Soal</strong>
+        <div id="q-grid" class="q-grid"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-result" class="center-box hidden">
+    <div class="card login-card">
+      <h2>Ujian Selesai</h2>
+      <p id="res-nama"></p>
+      <p id="res-mapel"></p>
+      <p>Benar PG: <b id="res-benar">0</b> | Salah PG: <b id="res-salah">0</b></p>
+      <p>Esai: <b id="res-esai">-</b></p>
+      <p>Kembali otomatis ke menu utama dalam <b><span id="res-cd">60</span></b> detik.</p>
+      <button class="btn btn-primary" onclick="location.reload()">Kembali Sekarang</button>
+    </div>
+  </section>
+
+  <section id="view-dashboard" class="hidden">
+    <header class="dash-topbar">
+      <div><strong id="dash-school"></strong> — <span id="dash-role"></span></div>
+      <button class="btn btn-danger btn-sm" onclick="location.reload()">Keluar</button>
+    </header>
+    <div class="dash-wrap">
+      <nav id="dash-nav" class="dash-nav"></nav>
+      <main id="dash-main" class="dash-main"></main>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="doc-parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
