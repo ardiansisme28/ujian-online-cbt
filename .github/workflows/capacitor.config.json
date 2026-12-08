@@ -1,0 +1,8 @@
+{
+  "appId": "id.sch.cbt.ujianonline",
+  "appName": "Ujian Online CBT",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}
